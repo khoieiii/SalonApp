@@ -73,7 +73,7 @@
                         <i class="bi bi-person-circle me-1"></i><?php echo e(Auth::guard('customer')->user()->name); ?>
 
                     </a>
-                    <form method="POST" action="<?php echo e(route('logout')); ?>" class="d-inline">
+                    <form method="POST" action="<?php echo e(route('customer.logout')); ?>" class="d-inline">
                         <?php echo csrf_field(); ?>
                         <button class="btn btn-sm btn-outline-secondary rounded-pill">
                             <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất

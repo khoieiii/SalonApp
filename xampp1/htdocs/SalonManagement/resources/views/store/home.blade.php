@@ -71,7 +71,7 @@
                     <a href="{{ route('customer.profile') }}" class="btn btn-sm btn-outline-salon rounded-pill">
                         <i class="bi bi-person-circle me-1"></i>{{ Auth::guard('customer')->user()->name }}
                     </a>
-                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    <form method="POST" action="{{ route('customer.logout') }}" class="d-inline">
                         @csrf
                         <button class="btn btn-sm btn-outline-secondary rounded-pill">
                             <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất

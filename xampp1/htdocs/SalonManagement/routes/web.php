@@ -29,6 +29,9 @@ Route::get('/shop', [StoreProductController::class, 'index'])->name('store.produ
 // Đăng nhập / đăng xuất thống nhất (khách hàng và staff dùng chung)
 Route::get('/login',  [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('/logout', function () {
+    return redirect()->route('login');
+});
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Đặt bí danh staff.logout → cùng một action với logout

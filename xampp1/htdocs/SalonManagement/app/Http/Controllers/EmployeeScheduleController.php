@@ -47,11 +47,15 @@ class EmployeeScheduleController extends Controller
                     'service_ids'  => $m->services->pluck('id')->map(fn($id) => (int) $id)->values()->all(),
                 ])->values()->all();
 
-            $staffMembers = collect([['id' => 0, 'name' => 'Chờ phân công', 'avatar' => '?']])
-                ->merge(collect($staffLookup)->map(fn($m) => [
-                    'id' => $m['id'], 'name' => $m['name'], 'avatar' => $m['avatar']
-                ]))
-                ->values()->all();
+            // ── Staff members: bản thân + cột "Chờ phân công" ──────────────────
+            $staffMembers = array_merge(
+                [['id' => 0, 'name' => 'Chờ phân công', 'avatar' => '?']],
+                [[
+                    'id'     => $staff->id,
+                    'name'   => $staff->name,
+                    'avatar' => strtoupper(substr($staff->name, 0, 1)),
+                ]]
+            );
 
             // ── Work shifts ────────────────────────────────────────────────
             $workShiftOptions = [];
